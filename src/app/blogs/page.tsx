@@ -1,9 +1,9 @@
 'use client'
 
-import { blogs } from '@/contents/blogs'
 import Link from 'next/link'
-import { FaCalendarAlt, FaClock } from 'react-icons/fa'
 import { motion } from 'framer-motion'
+import { blogs } from '@/contents/blogs'
+import { FaCalendarAlt, FaClock } from 'react-icons/fa'
 import { fadeInUp, staggerContainer, cardHoverSmall } from '@/utils/animations'
 
 export default function Blogs() {

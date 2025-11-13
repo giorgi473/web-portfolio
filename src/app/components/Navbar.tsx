@@ -1,24 +1,32 @@
-'use client'
-import Link from 'next/link'
-import { SunIcon, MoonIcon, Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline'
-import { useTheme } from '../context/ThemeContext'
-import { motion, AnimatePresence } from 'framer-motion'
-import { useState } from 'react'
+"use client";
+
+import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { useTheme } from "@/app/context/ThemeContext";
+import Link from "next/link";
+import {
+  SunIcon,
+  MoonIcon,
+  Bars3Icon,
+  XMarkIcon,
+} from "@heroicons/react/24/outline";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
   };
 
   const menuItems = [
-    { href: '/', label: 'Home' },
-    { href: '/about', label: 'About' },
-    { href: '/projects', label: 'Projects' },
-    { href: '/blogs', label: 'Blogs' },
-    { href: '/contact', label: 'Contact' },
+    { href: "/", label: "Home" },
+    { href: "/about", label: "About" },
+    { href: "/projects", label: "Projects" },
+    { href: "/blogs", label: "Blogs" },
+    { href: "/contact", label: "Contact" },
   ];
 
   return (
@@ -26,16 +34,18 @@ export default function Navbar() {
       <div className="container max-w-7xl mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           <Link href="/" className="text-xl font-bold text-primary">
-            Devfolio&trade;
+            Devfolio™
           </Link>
-          
-          {/* Desktop Menu */}
           <div className="hidden md:flex items-center space-x-8">
             {menuItems.map((item) => (
-              <Link 
+              <Link
                 key={item.href}
-                href={item.href} 
-                className="hover:text-primary transition-colors"
+                href={item.href}
+                className={`transition-colors ${
+                  pathname === item.href
+                    ? "text-blue-600"
+                    : "hover:text-primary"
+                }`}
               >
                 {item.label}
               </Link>
@@ -46,7 +56,7 @@ export default function Navbar() {
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
             >
-              {theme === 'dark' ? (
+              {theme === "dark" ? (
                 <SunIcon className="h-5 w-5" />
               ) : (
                 <MoonIcon className="h-5 w-5" />
@@ -74,12 +84,12 @@ export default function Navbar() {
           {isMobileMenuOpen && (
             <motion.div
               initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
+              animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.3 }}
-              className="md:hidden"
+              className="md:hidden text-center"
             >
-              <div className="py-4 space-y-4">
+              <div className="py-4 space-y-4 text-center">
                 {menuItems.map((item, index) => (
                   <motion.div
                     key={item.href}
@@ -89,7 +99,11 @@ export default function Navbar() {
                   >
                     <Link
                       href={item.href}
-                      className="block py-2 hover:text-primary transition-colors"
+                      className={`block py-2 transition-colors ${
+                        pathname === item.href
+                          ? "text-blue-600"
+                          : "hover:text-primary"
+                      }`}
                       onClick={() => setIsMobileMenuOpen(false)}
                     >
                       {item.label}
@@ -100,15 +114,16 @@ export default function Navbar() {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: menuItems.length * 0.1 }}
+                  className="flex justify-center"
                 >
                   <button
                     onClick={() => {
                       toggleTheme();
                       setIsMobileMenuOpen(false);
                     }}
-                    className="flex items-center py-2 hover:text-primary transition-colors"
+                    className="flex items-center py-2 hover:text-primary transition-colors w-full justify-center"
                   >
-                    {theme === 'dark' ? (
+                    {theme === "dark" ? (
                       <>
                         <SunIcon className="h-5 w-5 mr-2" />
                         Light Mode
@@ -127,5 +142,5 @@ export default function Navbar() {
         </AnimatePresence>
       </div>
     </nav>
-  )
-} 
+  );
+}
